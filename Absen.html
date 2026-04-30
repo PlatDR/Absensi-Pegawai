@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Pegawai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h1 class="text-2xl font-bold text-center mb-6 text-blue-600">Absen Pegawai</h1>
+    
+    <div class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium">Nama Pegawai</label>
+            <input type="text" id="nama" class="w-full p-2 border rounded-md" placeholder="Masukkan nama...">
+        </div>
+        
+        <div>
+            <label class="block text-sm font-medium">Jabatan</label>
+            <select id="jabatan" class="w-full p-2 border rounded-md">
+                <option>Kepala Sekolah</option>
+                <option>Guru</option>
+                <option>Operator</option>
+                <option>Tenaga Kebersihan</option>
+            </select>
+        </div>
+
+        <div id="status-lokasi" class="text-xs text-gray-500 italic">Mencari lokasi...</div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <button onclick="absen('Masuk')" class="bg-green-500 text-white py-3 rounded-lg font-bold hover:bg-green-600">MASUK</button>
+            <button onclick="absen('Pulang')" class="bg-red-500 text-white py-3 rounded-lg font-bold hover:bg-red-600">PULANG</button>
+        </div>
+    </div>
+
+    <div id="log" class="mt-8">
+        <h2 class="font-bold text-sm mb-2 border-bottom">Riwayat Hari Ini:</h2>
+        <ul id="list-absen" class="text-sm space-y-2"></ul>
+    </div>
+</div>
+
+<script>
+    // Ambil Lokasi Otomatis
+    navigator.geolocation.getCurrentPosition((pos) => {
+        document.getElementById('status-lokasi').innerText = `Lokasi terkunci: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+    }, (err) => {
+        document.getElementById('status-lokasi').innerText = `Gagal dapat lokasi: ${err.message}`;
+    });
+
+    function absen(tipe) {
+        const nama = document.getElementById('nama').value;
+        const jabatan = document.getElementById('jabatan').value;
+        const waktu = new Date().toLocaleTimeString('id-ID');
+        
+        if(!nama) return alert("Isi nama dulu ya!");
+
+        const list = document.getElementById('list-absen');
+        const item = document.createElement('li');
+        item.className = "bg-blue-50 p-2 rounded border-l-4 " + (tipe === 'Masuk' ? 'border-green-500' : 'border-red-500');
+        item.innerHTML = `<strong>${nama}</strong> (${jabatan}) - ${tipe} pada ${waktu}`;
+        list.prepend(item);
+
+        alert(`Berhasil Absen ${tipe}!`);
+    }
+</script>
+
+</body>
+</html>
